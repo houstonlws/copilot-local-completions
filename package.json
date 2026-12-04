@@ -1,0 +1,101 @@
+{
+  "name": "copilot-local-completions",
+  "displayName": "Copilot Local Completions",
+  "description": "Patches the Copilot Chat bundle so inline completions work signed out, and proxies them to a configurable local OpenAI-compatible backend.",
+  "version": "0.1.0",
+  "publisher": "houston",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "localCompletions.applyPatch",
+        "title": "Apply Copilot Patch",
+        "category": "Local Completions"
+      },
+      {
+        "command": "localCompletions.revertPatch",
+        "title": "Revert Copilot Patch",
+        "category": "Local Completions"
+      },
+      {
+        "command": "localCompletions.showStatus",
+        "title": "Show Status",
+        "category": "Local Completions"
+      },
+      {
+        "command": "localCompletions.setApiKey",
+        "title": "Set Backend API Key",
+        "category": "Local Completions"
+      }
+    ],
+    "configuration": {
+      "title": "Local Completions",
+      "properties": {
+        "localCompletions.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Route Copilot inline completions to the local backend when signed out of GitHub. Requires the patch to be applied (see **Local Completions: Apply Copilot Patch**)."
+        },
+        "localCompletions.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8080/v1",
+          "markdownDescription": "Base URL of an OpenAI-compatible backend. The proxy calls `<backendUrl>/completions`."
+        },
+        "localCompletions.model": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Model name sent to the backend. Leave empty to omit it (for backends that serve a single model)."
+        },
+        "localCompletions.proxyPort": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 65535,
+          "markdownDescription": "Port for the local proxy on 127.0.0.1. `0` picks a free port."
+        },
+        "localCompletions.proxyUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Written by the extension. The patched Copilot bundle reads this to find the proxy. Do not edit."
+        },
+        "localCompletions.reapplyPrompt": {
+          "type": "boolean",
+          "default": true,
+          "description": "Offer to reapply the patch when a VS Code update has replaced the Copilot Chat bundle."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "patch": "node dist/cli.js"
+  },
+  "bin": {
+    "copilot-local-patch": "./dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.100.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

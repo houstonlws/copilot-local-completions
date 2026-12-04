@@ -1,0 +1,4 @@
+// Optional: reapply the patch right after VS Code is upgraded by apt.
+// Install as /etc/apt/apt.conf.d/99copilot-local-completions (adjust the paths).
+// The hook never fails apt: errors are swallowed and the extension will offer to reapply on next launch.
+DPkg::Post-Invoke { "if [ -x /home/houston/.nvm/versions/node/v22.23.4/bin/node ]; then /home/houston/.nvm/versions/node/v22.23.4/bin/node /home/houston/Projects/copilot-local-completions/bin/patch.mjs apply --path /usr/share/code/resources/app/extensions/copilot --no-elevate >/var/log/copilot-local-completions.log 2>&1 || true; fi"; };
